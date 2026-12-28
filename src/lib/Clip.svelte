@@ -16,6 +16,11 @@
 		else play();
 	}
 
+	// Set here and not on the tag: there, Svelte sets it again when the play button changes, which reloads the clip and stops it.
+	$effect(() => {
+		player.src = video;
+	});
+
 	// Plays only while it is on the screen, and never by itself for people who ask for less movement.
 	$effect(() => {
 		stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,7 +32,7 @@
 
 <div class="clip">
 	<a href={site} aria-label="Open {name}">
-		<video bind:this={player} onplay={() => (playing = true)} onpause={() => (playing = false)} src={video} poster={still} aria-label={alt} width="1200" height="750" muted loop playsinline preload="none" disablepictureinpicture></video>
+		<video bind:this={player} onplay={() => (playing = true)} onpause={() => (playing = false)} poster={still} aria-label={alt} width="1200" height="750" muted loop playsinline preload="none" disablepictureinpicture></video>
 	</a>
 	<button onclick={toggle} aria-label="{playing ? 'Pause' : 'Play'} the {name} clip">{#if playing}<Pause class="size-5" />{:else}<Play class="size-5" />{/if}</button>
 </div>
