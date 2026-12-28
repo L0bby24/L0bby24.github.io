@@ -2,6 +2,7 @@
 	import avatar from '../lib/avatar.jpg';
 	import GraduationCap from '@lucide/svelte/icons/graduation-cap';
 	import Mail from '@lucide/svelte/icons/mail';
+	import Clip from '../lib/Clip.svelte';
 	import { EMAIL, GITHUB, GITHUB_LOGO, projects, skills, steps, systems } from '../lib/content';
 
 	let copied = $state(false);
@@ -87,12 +88,10 @@
 		<div class="mt-10 grid gap-16 md:gap-20">
 			{#each projects as p (p.id)}
 				<article id={p.id} class="grid items-center gap-x-12 gap-y-6 md:grid-cols-[1.45fr_1fr]" style:--c={p.colour}>
-					<a href={p.site} class="shot"><img src={p.shot} alt={p.alt} width="2160" height="1350" loading="lazy" /></a>
+					<Clip name={p.name} site={p.site} video={p.video} still={p.still} alt={p.alt} />
 					<div>
 						<h3 class="text-2xl">{p.name}</h3>
-						<p class="mt-2 leading-relaxed">{p.about}</p>
-						<h4 class="mt-5 font-bold text-(--c)">{p.hard}</h4>
-						<p class="mt-1 leading-relaxed">{p.how}</p>
+						<p class="mt-3 text-lg leading-relaxed">{p.about}</p>
 						<p class="mt-4 text-soft">{p.tools}</p>
 						<div class="mt-5 flex flex-wrap gap-3">
 							<a href={p.site} class="button bg-(--c) text-page hover:brightness-110" aria-label="Open {p.name}">Open it</a>
@@ -129,15 +128,13 @@
 </footer>
 
 <style>
-	.phone,
-	.shot {
+	.phone {
 		display: block;
 		overflow: hidden;
 		border: 1px solid var(--color-line);
 		transition: border-color 0.15s;
 	}
-	.phone:hover,
-	.shot:hover {
+	.phone:hover {
 		border-color: var(--c);
 	}
 	/* The phones stand like books on a shelf: the next section hides their bottoms, and one slides up when you point at it. */
@@ -165,9 +162,6 @@
 		.phone {
 			transition: none;
 		}
-	}
-	.shot {
-		border-radius: 0.75rem;
 	}
 	/* One line runs through all four steps: down the page on phones, across it on bigger screens. */
 	.steps {

@@ -8,11 +8,14 @@ import Truck from '@lucide/svelte/icons/truck';
 import Users from '@lucide/svelte/icons/users';
 import Wrench from '@lucide/svelte/icons/wrench';
 import { siCss, siDaisyui, siExpress, siFirebase, siGit, siGithub, siGithubactions, siHtml5, siJavascript, siMui, siNodedotjs, siReact, siSqlite, siSvelte, siTailwindcss, siTypescript, siVitest, siWix } from 'simple-icons';
-import piko from './shots/piko.webp';
+import pikoClip from './clips/piko.mp4';
+import piko from './clips/piko.webp';
 import pikoPhone from './shots/piko-phone.webp';
-import shop from './shots/shop.webp';
+import shopClip from './clips/shop.mp4';
+import shop from './clips/shop.webp';
 import shopPhone from './shots/shop-phone.webp';
-import store from './shots/store.webp';
+import storeClip from './clips/store.mp4';
+import store from './clips/store.webp';
 import storePhone from './shots/store-phone.webp';
 
 export const EMAIL = 'benjaminmontanez024@gmail.com';
@@ -44,44 +47,41 @@ export const projects = [
 	{
 		id: 'computer-shop',
 		name: 'Web-Based Computer Shop',
-		about: 'Runs an internet cafe: PC timers, customer top-ups, snack sales, shift closing and the owner’s books.',
-		hard: 'A top-up isn’t income yet',
-		how: 'When a customer loads ₱100, the shop has the cash but still owes them PC time. It’s recorded as money owed, and becomes income only as the time is used. Every entry must balance, or it’s rejected.',
+		about: 'A management system for an internet cafe. Staff use it to rent out PCs, sell snacks and close their shift, and the owner uses it to see how much the shop earned.',
 		tools: 'SvelteKit, TypeScript, SQLite',
 		site: 'https://l0bby24.github.io/web-based-computer-shop/',
 		code: GITHUB + '/web-based-computer-shop',
 		colour: '#ffd11a',
-		shot: shop,
+		video: shopClip,
+		still: shop,
 		phone: shopPhone,
-		alt: 'The computer shop’s front desk, with 14 PCs and the time left on each'
+		alt: 'Starting an hour on a free PC in the computer shop, then opening the counter and the income summary'
 	},
 	{
 		id: 'noteasypc',
 		name: 'NotEasyPc',
-		about: 'An online store for PC parts, consoles and games, with a cart, checkout, pre-order deposits and accounts.',
-		hard: 'The last item can only be sold once',
-		how: 'Two people can press Buy at the same moment. An order and the stock it takes are saved together, and the database checks every price and total itself, so a changed browser can’t cheat it.',
+		about: 'An e-commerce site for PC parts, consoles and games. Customers can search for a product, add it to their cart and place an order.',
 		tools: 'SvelteKit, TypeScript, Firebase',
 		site: 'https://l0bby24.github.io/noteasypc/',
 		code: GITHUB + '/noteasypc',
 		colour: '#4fd39a',
-		shot: store,
+		video: storeClip,
+		still: store,
 		phone: storePhone,
-		alt: 'The home page of the NotEasyPc online store'
+		alt: 'Searching NotEasyPc for a Ryzen processor and adding it to the cart'
 	},
 	{
 		id: 'piko',
 		name: 'Piko',
-		about: 'Helps you find manga and takes you to a legal place to read it. One full volume opens in its own reader.',
-		hard: 'Some drawings cover two pages',
-		how: 'Manga reads from right to left, so the reader has to pair the right pages for a wide drawing to join up. You can also read left to right or as one long strip, and it remembers your place.',
+		about: 'A manga website for finding something new to read. It shows where to read each manga legally, and has one full volume you can read right there.',
 		tools: 'React, TypeScript, Kitsu API',
 		site: 'https://l0bby24.github.io/piko/',
 		code: GITHUB + '/piko',
 		colour: '#ff8b3d',
-		shot: piko,
+		video: pikoClip,
+		still: piko,
 		phone: pikoPhone,
-		alt: 'The home page of Piko, with a featured manga and popular covers'
+		alt: 'Opening a manga chapter in Piko and turning its pages'
 	}
 ];
 
