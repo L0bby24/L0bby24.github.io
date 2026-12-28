@@ -1,6 +1,7 @@
 <script lang="ts">
 	import avatar from '../lib/avatar.jpg';
 	import GraduationCap from '@lucide/svelte/icons/graduation-cap';
+	import Download from '@lucide/svelte/icons/download';
 	import Mail from '@lucide/svelte/icons/mail';
 	import Clip from '../lib/Clip.svelte';
 	import { EMAIL, GITHUB, GITHUB_LOGO, projects, skills, steps, systems } from '../lib/content';
@@ -37,9 +38,12 @@
 			</div>
 			<p class="mt-5 max-w-[34rem] text-lg leading-relaxed text-soft">I build and look after business systems with SvelteKit, TypeScript and Firebase. Since 2024, I’ve worked on a company management system and a point of sale.</p>
 			<div class="mt-7 flex flex-wrap gap-3">
-				<a href="#projects" class="button-main">See my projects</a>
-				<a href="mailto:{EMAIL}" class="button-plain px-3" aria-label="Email me" title="Email me"><Mail class="size-6" aria-hidden="true" /></a>
-				<a href={GITHUB} class="button-plain px-3" aria-label="My GitHub" title="My GitHub">{@render github()}</a>
+				<a href="#projects" class="button-main">My projects</a>
+				<a href="/Benjamin-Montanez-Resume.pdf" download class="button-plain gap-2"><Download class="size-5" aria-hidden="true" />Download resume</a>
+				<div class="flex gap-3">
+					<a href="mailto:{EMAIL}" class="button-plain px-3" aria-label="Email me" title="Email me"><Mail class="size-6" aria-hidden="true" /></a>
+					<a href={GITHUB} class="button-plain px-3" aria-label="My GitHub" title="My GitHub">{@render github()}</a>
+				</div>
 			</div>
 			<h2 class="mt-9 text-lg">Skills</h2>
 			<ul class="mt-4 flex max-w-[38rem] flex-wrap gap-x-5 gap-y-3">
